@@ -121,6 +121,6 @@ Apply only the current pool's condition and scheduler-owned schedulingState;
 exclude resourcesStatus and omit metadata.resourceVersion from normal applies.
 Use UID to distinguish recreated objects. Version preconditions may be used for
 one-time managedFields migration and legacy repair, not for publishing verdicts.
-SSA ownership does not atomically validate scheduling inputs: preflight reads
-are best-effort checks and status remains eventually consistent. Consumers must
+SSA ownership does not atomically validate scheduling inputs; status remains
+eventually consistent. Consumers must
 use numeric TransitionID rather than list position to select the latest result.

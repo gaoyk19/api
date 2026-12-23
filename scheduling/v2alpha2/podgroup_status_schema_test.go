@@ -34,8 +34,6 @@ func TestSchedulingStatusMergeTopology(t *testing.T) {
 		require.Equal(t, []string{"nodePool"}, conditions.XListMapKeys)
 		item := conditions.Items.Schema
 		require.Contains(t, item.Required, "nodePool")
-		require.NotNil(t, item.Properties["nodePool"].MinLength)
-		require.EqualValues(t, 1, *item.Properties["nodePool"].MinLength)
 		require.NotNil(t, item.XMapType)
 		require.Equal(t, "atomic", *item.XMapType)
 		state := status.Properties["schedulingState"]
