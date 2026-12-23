@@ -25,6 +25,9 @@ func TestSchedulingStatusMergeTopology(t *testing.T) {
 		}
 		checked = true
 		status := version.Schema.OpenAPIV3Schema.Properties["status"]
+		if status.XMapType != nil {
+			require.NotEqual(t, "atomic", *status.XMapType, "status must allow independent writers")
+		}
 		conditions := status.Properties["schedulingConditions"]
 		require.NotNil(t, conditions.XListType)
 		require.Equal(t, "map", *conditions.XListType)
