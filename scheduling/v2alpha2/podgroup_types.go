@@ -265,7 +265,8 @@ type SchedulingCondition struct {
 	// Type is the type of the scheduling condition
 	Type SchedulingConditionType `json:"type,omitempty" protobuf:"bytes,1,opt,name=type"`
 
-	// The Node Pool name on witch the scheduling condition happened
+	// NodePool identifies the scheduling shard that owns this condition.
+	// +kubebuilder:validation:MinLength=1
 	NodePool string `json:"nodePool" protobuf:"bytes,2,opt,name=nodePool"`
 
 	// Unique, one-word, CamelCase reason for the phase's last transition.

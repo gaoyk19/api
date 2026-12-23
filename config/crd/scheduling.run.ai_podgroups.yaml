@@ -284,8 +284,9 @@ spec:
                         Deprecated: use Reasons instead
                       type: string
                     nodePool:
-                      description: The Node Pool name on witch the scheduling condition
-                        happened
+                      description: NodePool identifies the scheduling shard that owns
+                        this condition.
+                      minLength: 1
                       type: string
                     reason:
                       description: |-
